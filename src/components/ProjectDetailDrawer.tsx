@@ -279,7 +279,7 @@ export const ProjectDetailDrawer: React.FC<ProjectDetailDrawerProps> = ({ projec
           </span>
           <button 
             onClick={onClose}
-            className="px-5 py-2.5 bg-[#1B1C1C] hover:bg-lime text-ink text-[10px] font-sans font-bold tracking-widest transition-colors duration-200 cursor-pointer"
+            className="px-5 py-2.5 bg-[#1B1C1C] hover:bg-lime text-white hover:text-ink focus-visible:bg-lime focus-visible:text-ink text-[10px] font-sans font-bold tracking-widest transition-colors duration-200 cursor-pointer"
           >
             RETURN TO DIRECTORY
           </button>
