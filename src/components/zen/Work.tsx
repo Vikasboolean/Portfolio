@@ -18,6 +18,7 @@ export const Work = ({ onOpen }: WorkProps) => {
   const ref = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   const dragX = useRef<number | null>(null);
+  const dragged = useRef(false);
   const n = PROJECTS.length;
   useReveal(ref);
 
@@ -53,12 +54,18 @@ export const Work = ({ onOpen }: WorkProps) => {
           aria-label="Projects carousel. Use arrow keys to browse, Enter to view."
           tabIndex={0}
           onKeyDown={onKeyDown}
-          onPointerDown={(e) => (dragX.current = e.clientX)}
+          onPointerDown={(e) => {
+            dragX.current = e.clientX;
+            dragged.current = false;
+          }}
           onPointerUp={(e) => {
             if (dragX.current === null) return;
             const dx = e.clientX - dragX.current;
             dragX.current = null;
-            if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+            if (Math.abs(dx) > 50) {
+              dragged.current = true;
+              go(dx < 0 ? 1 : -1);
+            }
           }}
           className="relative mt-14 h-[460px] select-none outline-none [perspective:1600px] focus-visible:ring-2 focus-visible:ring-lime md:h-[520px]"
         >
@@ -75,7 +82,11 @@ export const Work = ({ onOpen }: WorkProps) => {
                   opacity: Math.abs(o) > 1 ? 0 : isActive ? 1 : 0.6,
                 }}
                 aria-hidden={!isActive}
-                onClick={() => (isActive ? onOpen(p) : setActive(i))}
+                onClick={() => {
+                  if (dragged.current) return;
+                  if (isActive) onOpen(p);
+                  else setActive(i);
+                }}
               >
                 <div className="group relative h-[62%] cursor-pointer overflow-hidden rounded-2xl bg-ink">
                   <img
