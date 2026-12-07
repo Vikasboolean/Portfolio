@@ -67,7 +67,7 @@ export const Work = ({ onOpen }: WorkProps) => {
               go(dx < 0 ? 1 : -1);
             }
           }}
-          className="relative mt-14 h-[460px] touch-pan-y select-none outline-none [perspective:1600px] focus-visible:ring-2 focus-visible:ring-lime md:h-[520px]"
+          className="relative mt-14 h-[460px] touch-pan-y touch-pinch-zoom select-none outline-none [perspective:1600px] focus-visible:ring-2 focus-visible:ring-lime md:h-[520px]"
         >
           {PROJECTS.map((p, i) => {
             const o = offsetOf(i, active, n);
