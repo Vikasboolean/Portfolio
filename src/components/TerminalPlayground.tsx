@@ -25,12 +25,13 @@ export const TerminalPlayground: React.FC = () => {
   ]);
   const [inputVal, setInputVal] = useState('');
   const [isMatrixActive, setIsMatrixActive] = useState(false);
-  const terminalEndRef = useRef<HTMLDivElement>(null);
+  const historyRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Auto scroll to bottom
+  // Keep the newest output in view without scrolling the page.
   useEffect(() => {
-    terminalEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const el = historyRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
   }, [history, isMatrixActive]);
 
   // Focus terminal input on click anywhere on terminal
@@ -141,10 +142,9 @@ FLOW: Key inputs -> Vector clock ledger -> PouchDB sync replication.`;
       case 'contact':
         responseOutput = `CONNECT COORDINATES:
 --------------------------------------------------
-Email:    vikas.mishra.engr@gmail.com
-Location: Bangalore, India (UTC +5:30)
-GitHub:   https://github.com
-LinkedIn: https://linkedin.com
+Email:    mvikas40020@gmail.com
+Location: Delhi, India (UTC +5:30)
+GitHub:   https://github.com/Vikasboolean
 
 Status: Mailbox online. Drop a secure connection request!`;
         break;
@@ -191,13 +191,13 @@ Status: Mailbox online. Drop a secure connection request!`;
   return (
     <div 
       onClick={focusInput}
-      className="bg-[#0D0E0E] text-emerald-400 border border-[#1B1C1C] p-4 font-mono text-[11px] md:text-xs h-96 flex flex-col justify-between cursor-text select-text"
+      className="bg-[#0D0E0E] text-lime rounded-2xl p-5 font-mono text-[11px] md:text-xs h-[26rem] flex flex-col justify-between cursor-text select-text"
       id="terminal-emulator"
     >
       {/* Terminal Title Bar */}
-      <div className="flex items-center justify-between border-b border-emerald-500/20 pb-2 mb-2 select-none">
+      <div className="flex items-center justify-between border-b border-lime/20 pb-2 mb-2 select-none">
         <div className="flex items-center space-x-2">
-          <Terminal className="w-3.5 h-3.5 text-emerald-400" />
+          <Terminal className="w-3.5 h-3.5 text-lime" />
           <span className="text-[#FAF9F9]/80 font-bold">vikas-mishra@engineer: ~</span>
         </div>
         <div className="flex space-x-1.5">
@@ -208,9 +208,9 @@ Status: Mailbox online. Drop a secure connection request!`;
       </div>
 
       {/* Terminal History / Outputs */}
-      <div className="flex-1 overflow-y-auto pr-1 flex flex-col space-y-1.5 custom-scrollbar">
+      <div ref={historyRef} className="flex-1 overflow-y-auto pr-1 flex flex-col space-y-1.5 terminal-scroll">
         {isMatrixActive ? (
-          <div className="flex-1 flex flex-col items-center justify-center text-emerald-500 text-center space-y-4 py-8 animate-pulse select-none">
+          <div className="flex-1 flex flex-col items-center justify-center text-lime text-center space-y-4 py-8 animate-pulse select-none">
             <span className="font-bold tracking-widest text-sm">SYSTEM MATRIX FLOW ACTIVE</span>
             <div className="text-[10px] opacity-70 leading-relaxed font-mono">
               01010100 01001000 01000101 00100000 01001101 01000001 01010100 01010010 01001001 01011000<br/>
@@ -219,7 +219,7 @@ Status: Mailbox online. Drop a secure connection request!`;
             </div>
             <button 
               onClick={(e) => { e.stopPropagation(); setIsMatrixActive(false); }}
-              className="px-3 py-1 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-[10px] font-bold tracking-widest cursor-pointer"
+              className="px-3 py-1 bg-lime/10 hover:bg-lime/20 border border-lime/40 text-lime text-[10px] font-bold tracking-widest cursor-pointer"
             >
               EXIT MONITOR MODE
             </button>
@@ -230,25 +230,24 @@ Status: Mailbox online. Drop a secure connection request!`;
               <div key={log.id} className="leading-relaxed">
                 {log.type === 'input' ? (
                   <div className="flex items-center space-x-1.5 text-[#FAF9F9]">
-                    <span className="text-emerald-500 font-bold">$</span>
+                    <span className="text-lime font-bold">$</span>
                     <span>{log.command}</span>
                   </div>
                 ) : (
                   <pre className={`whitespace-pre-wrap ${
-                    log.type === 'error' ? 'text-rose-400' : 'text-emerald-400/90'
+                    log.type === 'error' ? 'text-rose-400' : 'text-lime/90'
                   }`}>{log.output}</pre>
                 )}
               </div>
             ))}
-            <div ref={terminalEndRef} />
           </>
         )}
       </div>
 
       {/* Terminal Form/Input */}
       {!isMatrixActive && (
-        <form onSubmit={handleCommandSubmit} className="flex items-center space-x-1.5 border-t border-emerald-500/20 pt-2 mt-2">
-          <span className="text-emerald-500 font-bold select-none">$</span>
+        <form onSubmit={handleCommandSubmit} className="flex items-center space-x-1.5 border-t border-lime/20 pt-2 mt-2">
+          <span className="text-lime font-bold select-none">$</span>
           <input
             ref={inputRef}
             type="text"
@@ -264,7 +263,7 @@ Status: Mailbox online. Drop a secure connection request!`;
           />
           <button 
             type="submit" 
-            className="text-emerald-500/60 hover:text-emerald-400 p-1 cursor-pointer"
+            className="text-lime/60 hover:text-lime p-1 cursor-pointer"
             aria-label="Submit command"
           >
             <CornerDownLeft className="w-3.5 h-3.5" />
