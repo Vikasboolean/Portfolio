@@ -102,3 +102,62 @@ export const FEEDBACKS: Feedback[] = [
     quote: 'His discipline regarding clean architecture, sharp code boundaries, and rigorous performance profiling is unparalleled. Under his guidance, our WebRTC stream drop-off rates plummeted.'
   }
 ];
+
+export interface Competency {
+  id: string;
+  name: string;
+  percentage: number;
+  tools: string;
+  icon: 'layout' | 'radio' | 'server' | 'gauge';
+}
+
+export const COMPETENCIES: Competency[] = [
+  {
+    id: 'frontend',
+    name: 'Frontend Architecture',
+    percentage: 95,
+    tools: 'React 18/19, TypeScript, Vite, Webpack, Tailwind CSS, State managers (Redux/Zustand), Modular Design tokens.',
+    icon: 'layout',
+  },
+  {
+    id: 'webrtc',
+    name: 'Scalable WebRTC Systems',
+    percentage: 88,
+    tools: 'RTCPeerConnection, STUN/TURN server configuration, SDP handshake optimization, SFU/MCU media gateways, Peer coordination.',
+    icon: 'radio',
+  },
+  {
+    id: 'apis',
+    name: 'API Design & Backend Sync',
+    percentage: 90,
+    tools: 'Node.js, Express, WebSocket protocol, Socket.io, GraphQL subscriptions, RESTful contracts, offline optimistic replication.',
+    icon: 'server',
+  },
+  {
+    id: 'performance',
+    name: 'Real-time Performance Tuning',
+    percentage: 92,
+    tools: 'Chrome DevTools profiling, memory heap monitoring, element recycling, layout thrashing resolution, requestAnimationFrame.',
+    icon: 'gauge',
+  },
+];
+
+export const SKILLS: string[] = [
+  'React.js', 'TypeScript', 'WebRTC', 'WebSockets', 'Node.js & Express', 'MongoDB / SQL',
+  'Socket.io', 'GraphQL', 'Tailwind CSS', 'HLS.js', 'Web Audio API', 'HTML5 Canvas',
+  'IndexedDB', 'PouchDB / CouchDB', 'CRDT sync', 'STUN / TURN', 'SFU media gateways',
+  'Performance profiling', 'Offline-first apps', 'Vite', 'Zustand / Redux', 'REST APIs',
+];
+
+export const HERO_IMAGES: string[] = [
+  'https://lh3.googleusercontent.com/aida-public/AB6AXuCjlgw48lB48f3jebN0NUgmIAVAXH7iHaH31IKe2UkkF6idlk363cKUA2KXNY_kcrLh_mcAJiXABJ8gGSx11QIyw21UguLbHtJkFuKXestLASfHRFfoq_bSJ_pAOwyz1VjPwAd0HEkIjQWgkjOFVVew-NLUNperXVUFAi87CxLEWb0E5MbSVMlb23N3Qry8lNj0LAsnWINUomTBZDUUbohyJTEagwStKd3hBSqq-l3SCBakPPTHWZDN',
+  PROJECTS[0].imageUrl,
+  PROJECTS[1].imageUrl,
+];
+
+export const CONTACT = {
+  email: 'mvikas40020@gmail.com',
+  location: 'Delhi, India',
+  timezone: 'UTC +5:30 (IST)',
+  github: 'https://github.com/Vikasboolean',
+};

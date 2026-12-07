@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { X, Check, Server, RefreshCw, Layers, Cpu, Play } from 'lucide-react';
 import { Project } from '../types';
 
@@ -10,6 +10,17 @@ interface ProjectDetailDrawerProps {
 export const ProjectDetailDrawer: React.FC<ProjectDetailDrawerProps> = ({ project, onClose }) => {
   const [sandboxLog, setSandboxLog] = useState<string[]>([]);
   const [isSimulating, setIsSimulating] = useState(false);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [onClose]);
 
   if (!project) return null;
 
@@ -72,10 +83,10 @@ export const ProjectDetailDrawer: React.FC<ProjectDetailDrawerProps> = ({ projec
         {/* Header */}
         <div className="flex items-center justify-between border-b border-[#1B1C1C]/10 px-6 py-5 sticky top-0 bg-[#FAF9F9] z-10">
           <div className="flex flex-col">
-            <span className="font-sans font-bold text-[10px] tracking-widest text-[#0047FF] uppercase">
+            <span className="font-sans font-bold text-[10px] tracking-widest text-lime-deep uppercase">
               {project.category.toUpperCase()} / {project.role.toUpperCase()}
             </span>
-            <span className="font-serif text-xl font-bold tracking-tight text-[#1B1C1C] mt-1">
+            <span className="font-sans text-xl font-bold tracking-tight text-[#1B1C1C] mt-1">
               {project.title}
             </span>
           </div>
@@ -110,7 +121,7 @@ export const ProjectDetailDrawer: React.FC<ProjectDetailDrawerProps> = ({ projec
             <h3 className="font-sans font-bold text-xs tracking-widest text-[#1B1C1C]/50 uppercase">
               PROJECT OVERVIEW
             </h3>
-            <p className="font-serif text-md text-[#1B1C1C] leading-relaxed">
+            <p className="font-sans text-md text-[#1B1C1C] leading-relaxed">
               {project.detailedDescription}
             </p>
           </div>
@@ -142,8 +153,8 @@ export const ProjectDetailDrawer: React.FC<ProjectDetailDrawerProps> = ({ projec
                 {project.challenges}
               </p>
             </div>
-            <div className="p-5 bg-emerald-500/5 border border-emerald-500/10 space-y-2.5">
-              <span className="font-sans font-bold text-[10px] tracking-widest text-emerald-600 uppercase">
+            <div className="p-5 bg-lime/5 border border-lime-deep/15 space-y-2.5">
+              <span className="font-sans font-bold text-[10px] tracking-widest text-lime-deep uppercase">
                 THE RESOLUTION
               </span>
               <p className="text-xs text-[#1B1C1C]/80 leading-relaxed font-sans">
@@ -170,7 +181,7 @@ export const ProjectDetailDrawer: React.FC<ProjectDetailDrawerProps> = ({ projec
                   <div className="flex-1 bg-white border border-[#1B1C1C]/10 p-3 space-y-1.5 min-h-[90px]">
                     {project.architecture.inputs.map((inp, idx) => (
                       <div key={idx} className="flex items-start space-x-1 text-[10px] text-[#1B1C1C]/75 font-sans leading-tight">
-                        <span className="text-[#0047FF] font-bold select-none">•</span>
+                        <span className="text-lime-deep font-bold select-none">•</span>
                         <span>{inp}</span>
                       </div>
                     ))}
@@ -179,13 +190,13 @@ export const ProjectDetailDrawer: React.FC<ProjectDetailDrawerProps> = ({ projec
 
                 {/* Processes Node */}
                 <div className="flex flex-col space-y-2">
-                  <div className="bg-[#0047FF] text-[#FAF9F9] px-2 py-1 text-[9px] font-mono font-bold tracking-widest text-center">
+                  <div className="bg-lime text-ink px-2 py-1 text-[9px] font-mono font-bold tracking-widest text-center">
                     CORE COGNITION
                   </div>
                   <div className="flex-1 bg-white border border-[#1B1C1C]/10 p-3 space-y-1.5 min-h-[90px]">
                     {project.architecture.process.map((prc, idx) => (
                       <div key={idx} className="flex items-start space-x-1 text-[10px] text-[#1B1C1C]/75 font-sans leading-tight">
-                        <span className="text-[#0047FF] font-bold select-none">→</span>
+                        <span className="text-lime-deep font-bold select-none">→</span>
                         <span>{prc}</span>
                       </div>
                     ))}
@@ -200,7 +211,7 @@ export const ProjectDetailDrawer: React.FC<ProjectDetailDrawerProps> = ({ projec
                   <div className="flex-1 bg-white border border-[#1B1C1C]/10 p-3 space-y-1.5 min-h-[90px]">
                     {project.architecture.outputs.map((out, idx) => (
                       <div key={idx} className="flex items-start space-x-1 text-[10px] text-[#1B1C1C]/75 font-sans leading-tight">
-                        <span className="text-[#0047FF] font-bold select-none">✓</span>
+                        <span className="text-lime-deep font-bold select-none">✓</span>
                         <span>{out}</span>
                       </div>
                     ))}
@@ -214,20 +225,20 @@ export const ProjectDetailDrawer: React.FC<ProjectDetailDrawerProps> = ({ projec
           {/* Interactive Sandbox Simulator */}
           <div className="space-y-4 pt-2">
             <h3 className="font-sans font-bold text-xs tracking-widest text-[#1B1C1C]/50 uppercase flex items-center space-x-2">
-              <Cpu className="w-3.5 h-3.5 text-[#0047FF]" />
+              <Cpu className="w-3.5 h-3.5 text-lime-deep" />
               <span>INTERACTIVE ALGORITHM SANDBOX</span>
             </h3>
 
             <div className="border border-[#1B1C1C] bg-[#0D0E0E] text-[#FAF9F9] p-5 font-mono text-[11px] space-y-4">
               <div className="flex items-center justify-between border-b border-[#FAF9F9]/10 pb-3">
                 <div className="flex items-center space-x-2">
-                  <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-lime animate-pulse" />
                   <span className="text-[#FAF9F9]/80 font-bold text-[10px]">SANDBOX://{project.id.toUpperCase()}_ENV</span>
                 </div>
                 <button 
                   onClick={handleSandboxSimulate}
                   disabled={isSimulating}
-                  className="px-3 py-1.5 bg-[#0047FF] hover:bg-[#0047FF]/80 text-[#FAF9F9] font-sans font-bold tracking-widest text-[9px] flex items-center space-x-1.5 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                  className="px-3 py-1.5 bg-lime hover:bg-lime/80 text-ink font-sans font-bold tracking-widest text-[9px] flex items-center space-x-1.5 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-colors"
                 >
                   {isSimulating ? (
                     <>
@@ -244,7 +255,7 @@ export const ProjectDetailDrawer: React.FC<ProjectDetailDrawerProps> = ({ projec
               </div>
 
               {/* Simulation logs display */}
-              <div className="min-h-[110px] space-y-1.5 text-emerald-400 select-all font-mono">
+              <div className="min-h-[110px] space-y-1.5 text-lime select-all font-mono">
                 {sandboxLog.length === 0 ? (
                   <span className="text-[#FAF9F9]/40 italic">Ready for dynamic sandbox dry-run execution. Click button above to verify technical pipelines in real-time.</span>
                 ) : (
@@ -268,7 +279,7 @@ export const ProjectDetailDrawer: React.FC<ProjectDetailDrawerProps> = ({ projec
           </span>
           <button 
             onClick={onClose}
-            className="px-5 py-2.5 bg-[#1B1C1C] hover:bg-[#0047FF] text-[#FAF9F9] text-[10px] font-sans font-bold tracking-widest transition-colors duration-200 cursor-pointer"
+            className="px-5 py-2.5 bg-[#1B1C1C] hover:bg-lime text-ink text-[10px] font-sans font-bold tracking-widest transition-colors duration-200 cursor-pointer"
           >
             RETURN TO DIRECTORY
           </button>
