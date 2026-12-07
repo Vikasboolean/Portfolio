@@ -195,3 +195,15 @@ footer[id] {
     animation: none;
   }
 }
+
+/* Inline toolkit is replaced by the cursor-following preview only where a fine hover pointer exists; kept for screen readers. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .tools-inline {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

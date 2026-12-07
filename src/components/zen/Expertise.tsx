@@ -19,7 +19,15 @@ export const Expertise = () => {
   const movePreview = (e: PointerEvent) => {
     const el = previewRef.current;
     if (!el) return;
-    el.style.transform = `translate3d(${e.clientX + 18}px, ${e.clientY + 18}px, 0)`;
+    const gap = 18;
+    const margin = 12;
+    let x = e.clientX + gap;
+    let y = e.clientY + gap;
+    if (x + el.offsetWidth > window.innerWidth - margin) x = e.clientX - gap - el.offsetWidth;
+    if (y + el.offsetHeight > window.innerHeight - margin) y = e.clientY - gap - el.offsetHeight;
+    x = Math.max(margin, x);
+    y = Math.max(margin, y);
+    el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
   };
 
   return (
@@ -43,7 +51,7 @@ export const Expertise = () => {
               >
                 <div className="max-w-[60%]">
                   <h3 className="text-xl font-semibold tracking-tight md:text-2xl">{c.name}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-ink/70 lg:hidden">{c.tools}</p>
+                  <p className="tools-inline mt-3 text-sm leading-relaxed text-ink/70">{c.tools}</p>
                   <div className="mt-5 flex items-center gap-3">
                     <div className="h-1.5 w-28 overflow-hidden rounded-full bg-ink/15">
                       <div className="h-full rounded-full bg-ink" style={{ width: `${c.percentage}%` }} />
