@@ -1,4 +1,4 @@
-import { useRef, useState, type PointerEvent } from 'react';
+import { useLayoutEffect, useRef, useState, type PointerEvent } from 'react';
 import { ArrowUpRight, Gauge, LayoutTemplate, RadioTower, Server } from 'lucide-react';
 import { COMPETENCIES, type Competency } from '../../data';
 import { useReveal } from './useReveal';
@@ -16,19 +16,29 @@ export const Expertise = () => {
   const [active, setActive] = useState<Competency | null>(null);
   useReveal(ref);
 
-  const movePreview = (e: PointerEvent) => {
+  const pointer = useRef({ x: 0, y: 0 });
+
+  const placePreview = () => {
     const el = previewRef.current;
     if (!el) return;
+    const { x: px, y: py } = pointer.current;
     const gap = 18;
     const margin = 12;
-    let x = e.clientX + gap;
-    let y = e.clientY + gap;
-    if (x + el.offsetWidth > window.innerWidth - margin) x = e.clientX - gap - el.offsetWidth;
-    if (y + el.offsetHeight > window.innerHeight - margin) y = e.clientY - gap - el.offsetHeight;
+    let x = px + gap;
+    let y = py + gap;
+    if (x + el.offsetWidth > window.innerWidth - margin) x = px - gap - el.offsetWidth;
+    if (y + el.offsetHeight > window.innerHeight - margin) y = py - gap - el.offsetHeight;
     x = Math.max(margin, x);
     y = Math.max(margin, y);
     el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
   };
+
+  const movePreview = (e: PointerEvent) => {
+    pointer.current = { x: e.clientX, y: e.clientY };
+    placePreview();
+  };
+
+  useLayoutEffect(placePreview, [active]);
 
   return (
     <section ref={ref} id="expertise" data-theme="light" className="section-spacing grid-bg relative z-[1] overflow-hidden bg-white">
