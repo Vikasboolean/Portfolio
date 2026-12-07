@@ -40,6 +40,13 @@ export const Header = () => {
     document.body.style.overflow = open ? 'hidden' : '';
   }, [open]);
 
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = () => mq.matches && setOpen(false);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
   const light = theme === 'light' && !open;
 
   return (
@@ -61,6 +68,7 @@ export const Header = () => {
         <div className="flex items-center gap-3">
           <a
             href="#contact"
+            onClick={() => setOpen(false)}
             className={`group hidden items-center gap-5 rounded-full border px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors sm:inline-flex ${
               light ? 'border-lime-deep/60 text-ink hover:bg-lime' : 'border-lime text-lime hover:bg-lime hover:text-ink'
             }`}
@@ -81,7 +89,7 @@ export const Header = () => {
       </div>
 
       {open && (
-        <nav className="h-[calc(100svh-4rem)] bg-ink px-6 pt-10 lg:hidden" aria-label="Mobile">
+        <nav className="h-[calc(100svh-4rem)] overflow-y-auto overscroll-contain bg-ink px-6 py-10 lg:hidden" aria-label="Mobile">
           <ul className="space-y-6">
             {NAV.map((item) => (
               <li key={item.href}>
