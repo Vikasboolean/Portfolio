@@ -123,10 +123,12 @@ export const HeroBackground = () => {
     const geometry = new THREE.PlaneGeometry(2, 2);
     scene.add(new THREE.Mesh(geometry, material));
 
+    const reduced = prefersReducedMotion();
     const resize = () => {
       const { clientWidth: w, clientHeight: h } = container;
       renderer.setSize(w, h, false);
       uniforms.uRes.value.set(w, h);
+      if (reduced) renderer.render(scene, camera);
     };
     resize();
     const ro = new ResizeObserver(resize);
@@ -138,7 +140,6 @@ export const HeroBackground = () => {
     };
     window.addEventListener('pointermove', onPointer, { passive: true });
 
-    const reduced = prefersReducedMotion();
     let visible = true;
     const io = new IntersectionObserver(([entry]) => (visible = entry.isIntersecting));
     io.observe(container);
